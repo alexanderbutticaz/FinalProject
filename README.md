@@ -21,6 +21,22 @@ https://github.com/av-troshin77/5gthroughput (regression changed to classificati
 2. Install the libraries: `pip install -r requirements.txt`
 3. Open `project.ipynb` and click Run All.
 
+## Feature-group ablation
+
+The random forest retrained on subsets of the inputs:
+
+| Inputs used | Macro-F1 |
+| --- | --- |
+| Current throughput only (1 input) | 0.802 |
+| Throughput history (last 5 s) | 0.803 |
+| Signal only (no throughput) | 0.603 |
+| Throughput + signal | 0.810 |
+| All features (main model) | 0.811 |
+
+The current speed alone already beats the baseline, because the model learns
+better band cutoffs than the fixed ones. 5G signal measurements add a small,
+consistent gain; past seconds, movement and location add almost nothing.
+
 ## Data
 
 Lumos5G dataset (Narayanan et al., ACM IMC 2020): https://lumos5g.umn.edu/
